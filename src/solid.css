@@ -2,5 +2,7 @@ html {
   --sw-side: #0b0c0d;
   --sw-card: #171817;
   --sw-menu: #141515;
+  --sw-palette: var(--sw-menu);
+  --sw-palette-scrim: rgb(0 0 0 / 56%);
   --sw-filter: none;
 }
