@@ -1,0 +1,91 @@
+/* A single horizon across the window. Keep the shoreline in frame. */
+html {
+  --sw-side: rgb(12 13 14 / 62%);
+  --sw-card: rgb(23 24 23 / 84%);
+  --sw-menu: rgb(20 21 21 / 93%);
+  --sw-filter: blur(12px);
+  --sw-line: rgb(212 201 185 / 20%);
+  --sw-landscape: #050506 var(--theme-background-image, none) center bottom / 100vw auto no-repeat fixed;
+}
+
+[data-workspace-area="conversation"] {
+  background: var(--sw-landscape) !important;
+}
+
+.messages-timeline-scroll {
+  background: transparent !important;
+}
+
+[data-chat-header] {
+  background: #0b0c0d !important;
+  border-bottom-color: #292929 !important;
+}
+
+[data-slot="sidebar-inner"] {
+  background: linear-gradient(var(--sw-side), var(--sw-side)), var(--sw-landscape) !important;
+  border-inline-end: 1px solid var(--sw-line);
+}
+
+[role="dialog"] [data-slot="sidebar-inner"] {
+  background: #0b0c0d !important;
+}
+
+[data-thread-item] {
+  border-radius: 6px;
+}
+
+[data-slot="composer-host"], [data-thread-details-card] {
+  background: var(--sw-card) !important;
+  backdrop-filter: var(--sw-filter) !important;
+  border-color: var(--sw-line) !important;
+  box-shadow: inset 0 0 0 1px var(--sw-line), 0 5px 16px #0003 !important;
+  border-radius: 11px !important;
+}
+
+[data-slot="menu-popup"], [data-slot="popover-popup"], [data-slot="dialog-popup"],
+[data-slot="tooltip-popup"], [data-settings-page-scroll] {
+  background: var(--sw-menu) !important;
+  backdrop-filter: var(--sw-filter) !important;
+  border-color: var(--sw-line) !important;
+}
+
+[data-user-message-bubble], .chat-markdown-codeblock {
+  border-radius: 8px !important;
+  box-shadow: inset 0 0 0 1px var(--sw-line);
+}
+
+.chat-markdown-codeblock {
+  background: #0e0f10 !important;
+}
+
+.chat-markdown {
+  text-shadow: 0 1px 3px #000;
+}
+
+svg.lucide {
+  stroke-width: 1.65;
+}
+
+/* T3 owns visibility, order, fill widths, markers and warning colours. */
+@media (forced-colors: none) {
+  :is([data-thread-details-block-id="context"], [data-thread-details-block-id="machineLoad"])
+  span.relative[class~="h-[3px]"] {
+    height: 4px !important;
+    background-color: #51483d !important;
+  }
+
+  :is([data-thread-details-block-id="context"], [data-thread-details-block-id="machineLoad"])
+  span.relative[class~="h-[3px]"] > span.left-0:not(.bg-warning, .bg-error) {
+    background-color: #c5b39f !important;
+  }
+
+  [data-thread-details-block-id="context"] span.relative[class~="h-[3px]"]::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% + 3px) 0 auto;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #a18b70 0 1px, transparent 1px 25%);
+    border-right: 1px solid #a18b70;
+    pointer-events: none;
+  }
+}

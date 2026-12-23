@@ -1,0 +1,4 @@
+themes/*.json text eol=lf
+themes/*.png binary
+src/*.png binary
+docs/*.png binary
